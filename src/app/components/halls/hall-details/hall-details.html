@@ -1,0 +1,34 @@
+@if (hall && hall.idHall) {
+  <div class="hall-details-container">
+    
+    <img [src]="'https://localhost:7191/images/' + hall.imageUrl" alt="תמונת האולם" class="hall-image">
+
+    <div class="info-section">
+      <h1>{{ hall.nameHall }}</h1>
+      <p class="description-text">{{ hall.description }}</p>
+      
+      <div class="details-grid">
+        <div class="detail-item">עיר: {{ hall.city }}</div>
+        <div class="detail-item">כתובת: {{ hall.address }}</div>
+        <div class="detail-item">תפוסה: {{ hall.capacity }}</div>
+        <div class="detail-item">מחיר: {{ hall.price }} ₪</div>
+        <div class="detail-item">חניה: {{ hall.hasParking ? 'יש' : 'אין' }}</div>
+        <div class="detail-item">נגישות: {{ hall.isAccessible ? 'נגיש' : 'לא נגיש' }}</div>
+      </div>
+    </div>
+  </div>
+
+  @if (hall.address) {
+    <div class="map-container">
+      <h3>מיקום על המפה</h3>
+      <google-map height="300px" width="100%" [center]="center" [zoom]="15">
+        <map-marker [position]="markerPosition"></map-marker>
+      </google-map>
+    </div>
+  }
+
+  <app-hall-calendar [hallId]="hall.idHall"></app-hall-calendar>
+
+} @else {
+  <p class="loading">טוען את פרטי האולם...</p>
+}

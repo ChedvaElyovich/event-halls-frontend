@@ -1,0 +1,15 @@
+<div class="auth-page">
+  <div class="login-card">
+    <h2>התחברות</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <input type="text" formControlName="username" placeholder="שם משתמש">
+      </div>
+      <div class="form-group">
+        <input type="password" formControlName="password" placeholder="סיסמה">
+      </div>
+      <button type="submit" class="login-btn">התחבר</button>
+    </form>
+    <p class="signup-link">אין לך חשבון? <a routerLink="/signup">להרשמה</a></p>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<nav class="luxury-nav">
+  <div class="brand">
+    <a routerLink="/">ניהול אירועים</a>
+  </div>
+  
+  <div class="nav-links">
+    <a routerLink="/halls" routerLinkActive="active">כל האולמות</a>
+    <a routerLink="/events" routerLinkActive="active">אירועים</a>
+    <a routerLink="/add-hall" routerLinkActive="active">הוסף אולם</a>
+    
+    @if (isLoggedIn()) {
+      <a routerLink="/profile">פרופיל אישי</a>
+      <button class="logout-btn" (click)="logout()">התנתקות</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">התחברות</a>
+      <a routerLink="/signup" routerLinkActive="active">הרשמה</a>
+    }
+  </div>
+</nav>

@@ -1,0 +1,47 @@
+<div class="halls-page-wrapper">
+  <div class="event-list-container">
+    <header class="header">
+      <h2>הזמנות שביצעתי</h2>
+    </header>
+
+    <div class="table-responsive">
+      <table class="luxury-table">
+        <thead>
+          <tr>
+            <th>שם המזמין</th>
+            <th>שם האולם</th>
+            <th>תאריך</th>
+            <th>סטטוס / פעולה</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (eventItem of events; track eventItem.id) {
+            <tr class="event-row">
+              <td class="user-name">{{ eventItem.userName }}</td>
+              <td class="hall-name">{{ eventItem.hallName }}</td>
+              <td class="event-date">
+                <i class="far fa-calendar-alt"></i> 
+                {{ eventItem.dateEvent | date:'dd/MM/yyyy' }}
+              </td>
+              <td class="actions">
+                @if (eventItem.status === 'PendingCancellation') {
+                  <span class="status-pending">
+                    <span class="pulse-dot"></span> ⏳ ממתין לאישור
+                  </span>
+                } @else {
+                  <button class="cancel-btn" (click)="onCancelRequest(eventItem)">
+                    <span class="btn-icon">❌</span> בטל הזמנה
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="no-events">אין לך הזמנות פעילות כרגע.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

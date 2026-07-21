@@ -1,0 +1,42 @@
+<div class="signup-page-wrapper">
+  <div class="signup-card">
+    <h2 class="mb-4">יצירת חשבון חדש</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      
+      <div class="mb-3">
+        <label class="form-label">שם מלא</label>
+        <input type="text" formControlName="FullName" class="form-control"
+               [ngClass]="{'is-invalid': signupForm.get('FullName')?.touched && signupForm.get('FullName')?.invalid}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">כתובת אימייל</label>
+        <input type="email" formControlName="Email" class="form-control"
+               [ngClass]="{'is-invalid': signupForm.get('Email')?.touched && signupForm.get('Email')?.invalid}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">סיסמה</label>
+        <input type="password" formControlName="Password" class="form-control"
+               [ngClass]="{'is-invalid': signupForm.get('Password')?.touched && signupForm.get('Password')?.invalid}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">תעודת זהות</label>
+        <input type="text" formControlName="tzUser" class="form-control"
+               [ngClass]="{'is-invalid': signupForm.get('tzUser')?.touched && signupForm.get('tzUser')?.invalid}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">מספר טלפון</label>
+        <input type="text" formControlName="Phone" class="form-control"
+               [ngClass]="{'is-invalid': signupForm.get('Phone')?.touched && signupForm.get('Phone')?.invalid}">
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid" class="btn signup-btn w-100 mt-3 py-2">
+        הירשמי עכשיו
+      </button>
+    </form>
+  </div>
+</div>

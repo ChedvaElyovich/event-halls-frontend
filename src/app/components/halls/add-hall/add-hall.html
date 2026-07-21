@@ -1,0 +1,50 @@
+<div class="halls-page-wrapper">
+  <div class="form-container">
+    <div class="hall-form-card">
+      <h2>הוספת אולם חדש</h2>
+      
+      <form [formGroup]="hallForm" (ngSubmit)="save()">
+        
+        <div class="form-row">
+          <input formControlName="NameHall" placeholder="שם האולם" class="form-control">
+          <input formControlName="City" placeholder="עיר" class="form-control">
+        </div>
+
+        <input formControlName="Address" placeholder="כתובת" class="form-control full-width">
+
+        <div class="form-row">
+          <div class="input-group">
+            <label>מחיר למנה</label>
+            <input type="number" formControlName="Price" placeholder="0" class="form-control">
+          </div>
+          <div class="input-group">
+            <label>כמות אנשים</label>
+            <input type="number" formControlName="Capacity" placeholder="0" class="form-control">
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="custom-checkbox">
+            <input type="checkbox" formControlName="HasParking">
+            <span class="checkmark"></span> יש חניה
+          </label>
+          <label class="custom-checkbox">
+            <input type="checkbox" formControlName="IsAccessible">
+            <span class="checkmark"></span> נגישות
+          </label>
+        </div>
+
+        <textarea formControlName="Description" placeholder="ספרו לנו קצת על האולם..." class="form-control textarea-field"></textarea>
+        
+        <div class="file-upload">
+          <label for="file-input" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i> העלאת תמונת אולם
+          </label>
+          <input id="file-input" type="file" (change)="onFileSelected($event)" accept="image/*">
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="hallForm.invalid">שמור אולם במערכת</button>
+      </form>
+    </div>
+  </div>
+</div>

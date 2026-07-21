@@ -1,0 +1,9 @@
+<h2>פרטי הזמנה</h2>
+<p><strong>יום בשבוע:</strong> {{ getHebrewDayOfWeek(data.selectedDate) }}</p>
+
+<p><strong>תאריך:</strong> {{ data.selectedDate | date:'dd/MM/yyyy' }}</p>
+
+<p><strong>תאריך עברי:</strong> {{ getHebrewDate(data.selectedDate) }}</p>
+<div class="dialog-actions">
+<button (click)="confirmBooking()">אשר הזמנה</button>
+<button (click)="close()">ביטול</button> </div>

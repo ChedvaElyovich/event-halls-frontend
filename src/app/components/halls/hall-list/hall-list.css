@@ -1,0 +1,137 @@
+
+.halls-container {
+  position: relative;
+  z-index: 1; /* מוודא שזה מעל התמונה */
+  padding: 40px;
+}
+/* --- 1. הרקע היוקרתי והעומק --- */
+.halls-page-wrapper {
+    background-image: url('../../../../images/1EVENT.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  font-family: 'Assistant', sans-serif;
+}
+
+/* שכבת הכיסוי שנותנת קריאות - הפכנו אותה לקצת פחות כהה כדי לראות את התמונה */
+.halls-page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* שחור שקוף ב-70% (היה 85%) */
+}
+
+/* מנקה ספיחים של Bootstrap ומבטיח שהתוכן מעל התמונה */
+.halls-container {
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 40px !important;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- 2. הכרטיסים המהממים (ההשראה מהעיצוב הקודם) --- */
+.halls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.hall-card {
+  /* אפקט זכוכית (Glassmorphism) - זה מה שהופך את זה למהמם! */
+  background: rgba(255, 255, 255, 0.04); 
+  backdrop-filter: blur(10px);
+  
+  border: 1px solid rgba(197, 160, 89, 0.3); /* מסגרת זהב שקופה */
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* אפקט הריחוף המטורף */
+.hall-card:hover {
+  transform: translateY(-12px); /* קופץ למעלה */
+  box-shadow: 0 15px 35px rgba(197, 160, 89, 0.25); /* צל זהב עדין */
+  border-color: #c5a059; /* זהב מלא ב-Hover */
+}
+
+.hall-card h3 {
+  color: #c5a059; /* זהב */
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.card-info p {
+  color: rgba(255, 255, 255, 0.85); /* לבן שקוף */
+  font-size: 1rem;
+}
+
+/* כפתור הפרטים המהמם */
+.details-btn {
+  background: transparent;
+  border: 1px solid #c5a059;
+  color: #c5a059;
+  padding: 10px 25px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.details-btn:hover {
+  background: #c5a059;
+  color: #000;
+}
+
+/* --- 3. הכותרות וקופסת החיפוש --- */
+.header h2 {
+  text-align: center;
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  margin-bottom: 30px;
+  color: #c5a059; /* זהב */
+}
+
+/* שדרוג החיפוש שיראה טוב מעל הרקע */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.search-box input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 12px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #c5a059;
+  outline: none;
+}
+
+.search-box button {
+  background: transparent;
+  border: 1px solid #c5a059;
+  color: #c5a059;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: #c5a059;
+  color: #000;
+}

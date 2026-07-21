@@ -1,0 +1,27 @@
+<div class="halls-page-wrapper">
+  <div class="halls-container">
+    <header class="header">
+      <h2>רשימת האולמות שלנו</h2>
+      <div class="search-box">
+        <input type="number" [formControl]="guestsControl" placeholder="מספר אורחים">
+        <input type="text" [formControl]="locationControl" placeholder="עיר">
+        <button (click)="onSearch()">חפש</button>
+        <button (click)="clearSearch()">נקה</button>
+      </div>
+    </header>
+
+    <div class="halls-grid">
+      @for (hall of (halls$ | async); track hall.idHall) { 
+        <div class="hall-card">
+          <div class="card-info">
+            <h3>{{ hall.nameHall }}</h3> 
+            <p>מיקום: {{ hall.city }}</p>
+            <button class="details-btn" [routerLink]="['/hall-details', hall.idHall]">צפה בפרטים</button>
+          </div>
+        </div> 
+      } @empty {
+        <p class="no-results">לא נמצאו אולמות.</p>
+      }
+    </div>
+  </div>
+</div>

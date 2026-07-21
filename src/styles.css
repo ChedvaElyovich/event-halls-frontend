@@ -1,1 +1,71 @@
-/* You can add global styles to this file, and also import other style files */
+/* .booked-date {
+  background-color: #e0e0e052 !important;
+  color: #cccccc05 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+} */
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.luxury-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background: #000;
+  border-bottom: 1px solid #c5a059;
+  font-family: 'Playfair Display', serif;
+}
+
+.brand a {
+  font-size: 1.8rem;
+  color: #c5a059;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+*/
+
+/* ניקוי מוחלט של ה-Bootstrap */
+/* מוחק את העיצוב המעצבן של Bootstrap מהקישורים שלך */
+.luxury-nav a {
+    color: #ffffff !important; 
+    text-decoration: none !important;
+    font-size: 1.1rem !important;
+    font-family: 'Assistant', sans-serif !important;
+    margin: 0 20px !important;
+    display: inline-block !important; /* מוודא שזה יושב טוב */
+    transition: color 0.3s ease !important;
+}
+
+/* זהב כשעוברים עם העכבר */
+.luxury-nav a:hover {
+    color: #c5a059 !important;
+}
+
+/* ה-NAV עצמו */
+.luxury-nav {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 20px 50px !important;
+    background-color: #000 !important;
+    border-bottom: 1px solid #c5a059 !important;
+}
+
+.nav-links {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.logout-btn {
+    background: transparent !important;
+    border: 1px solid #c5a059 !important;
+    color: #c5a059 !important;
+    padding: 8px 15px !important;
+    cursor: pointer !important;
+    font-family: 'Assistant', sans-serif !important;
+}

@@ -1,0 +1,75 @@
+
+.hall-calendar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+/* .mat-calendar {
+  width: 350px !important;
+  height: 350px !important;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+} */
+
+/* .booked-date .mat-calendar-body-cell-content {
+  background-color: #e0e0e0 !important;
+  color: #999 !important;
+  cursor: not-allowed !important;
+} */
+
+/* מוודא שהתא לחיץ רק אם הוא לא תפוס */
+::ng-deep .booked-date .mat-calendar-body-cell-content {
+  background-color: #e0e0e0 !important;
+  color: #999 !important;
+  cursor: not-allowed !important;
+}
+
+::ng-deep .booked-date {
+  pointer-events: none !important;
+}
+
+/* חסימת לחיצה */
+.booked-date {
+  pointer-events: none !important;
+}
+
+.mat-calendar-body-cell {
+  cursor: pointer !important;
+}
+
+.calendar-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: #000;
+}
+
+::ng-deep .mat-calendar-body-cell-content {
+  color: white !important;
+}
+
+::ng-deep .mat-calendar-period-button {
+  color: #c5a059 !important;
+}
+/* הגדלת הקונטיינר של היומן שיכיל את הכל */
+.map-container, app-hall-calendar {
+  display: block;
+  width: 100%;
+  padding: 20px;
+}
+
+/* הגדרה אגרסיבית לגודל היומן */
+::ng-deep .mat-calendar {
+  width: 100% !important;
+  max-width: 400px !important; /* גודל מקסימלי סביר */
+  height: auto !important; /* נותן לזה גובה דינמי */
+  min-height: 400px !important;
+}
+
+/* מוודא שהטבלה לא בורחת */
+::ng-deep .mat-calendar-table {
+  width: 100% !important;
+}

@@ -1,0 +1,65 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url('../../../../images/1EVENT.jpg'); /* אותה תמונת רקע */
+  background-size: cover;
+  background-position: center;
+}
+
+.login-card {
+  background: rgba(0, 0, 0, 0.7); /* רקע כהה חצי שקוף */
+  backdrop-filter: blur(15px); /* טשטוש יוקרתי */
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #c5a059; /* מסגרת זהב */
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.login-card h2 {
+  color: #c5a059;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 30px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  color: white;
+  border-radius: 8px;
+  box-sizing: border-box; /* חשוב כדי שה-padding לא ירחיב את התיבה */
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: #c5a059;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #fff;
+}
+
+.signup-link {
+  color: #aaa;
+  margin-top: 20px;
+}
+
+.signup-link a {
+  color: #c5a059;
+  text-decoration: none;
+}

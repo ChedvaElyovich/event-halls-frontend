@@ -1,0 +1,74 @@
+.profile-wrapper {
+  background-image: url('../../../../images/1EVENT.jpg'); /* המשכיות לרקע היוקרתי */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.profile-card {
+  background: rgba(0, 0, 0, 0.85); /* שחור עמוק */
+  backdrop-filter: blur(15px);
+  border: 1px solid #c5a059;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.profile-card h2 {
+  text-align: center;
+  color: #c5a059;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 30px;
+}
+
+.profile-card label {
+  display: block;
+  margin: 15px 0 5px;
+  color: #c5a059;
+  font-size: 0.9rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  color: #fff;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* ביטול ברירת המחדל של readonly */
+.form-control[readonly] {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #888;
+}
+
+.btn-group {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.edit-btn { background: #c5a059; border: none; color: #000; }
+.save-btn { background: #28a745; border: none; color: #fff; }
+.cancel-btn { background: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; }
+
+button:hover { opacity: 0.8; }

@@ -1,0 +1,27 @@
+<div class="profile-wrapper">
+  <div class="profile-card">
+    <h2>הפרופיל האישי שלי</h2>
+    <form [formGroup]="profileForm">
+      <label>שם מלא</label>
+      <input formControlName="fullName" class="form-control" [readonly]="!isEditing">
+      
+      <label>אימייל</label>
+      <input formControlName="email" class="form-control" [readonly]="!isEditing">
+      
+      <label>תעודת זהות</label>
+      <input formControlName="tzUser" class="form-control" readonly>
+      
+      <label>טלפון</label>
+      <input formControlName="phone" class="form-control" [readonly]="!isEditing">
+
+      <div class="btn-group">
+        @if (!isEditing) {
+          <button type="button" class="edit-btn" (click)="toggleEdit()">ערוך פרופיל</button>
+        } @else {
+          <button type="button" class="save-btn" (click)="save()">שמור שינויים</button>
+          <button type="button" class="cancel-btn" (click)="toggleEdit()">ביטול</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>
