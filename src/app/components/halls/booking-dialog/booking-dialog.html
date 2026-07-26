@@ -1,9 +1,30 @@
-<h2>פרטי הזמנה</h2>
-<p><strong>יום בשבוע:</strong> {{ getHebrewDayOfWeek(data.selectedDate) }}</p>
+<div class="booking-modal">
+    <div class="modal-header">
+        <h2>פרטי הזמנה</h2>
+    </div>
 
-<p><strong>תאריך:</strong> {{ data.selectedDate | date:'dd/MM/yyyy' }}</p>
+    <div class="modal-body">
+        <!-- יום בשבוע -->
+        <div class="detail-row">
+            <span class="label">יום בשבוע:</span>
+            <span class="value highlight-gold">{{ getHebrewDayOfWeek(data.selectedDate) }}</span>
+        </div>
+        
+        <!-- תאריך לועזי -->
+        <div class="detail-row">
+            <span class="label">תאריך:</span>
+            <span class="value highlight-gold">{{ data.selectedDate | date:'dd/MM/yyyy' }}</span>
+        </div>
 
-<p><strong>תאריך עברי:</strong> {{ getHebrewDate(data.selectedDate) }}</p>
-<div class="dialog-actions">
-<button (click)="confirmBooking()">אשר הזמנה</button>
-<button (click)="close()">ביטול</button> </div>
+        <!-- תאריך עברי -->
+        <div class="detail-row">
+            <span class="label">תאריך עברי:</span>
+            <span class="value highlight-gold">{{ getHebrewDate(data.selectedDate) }}</span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn-cancel" (click)="close()">ביטול</button>
+        <button class="btn-confirm" (click)="confirmBooking()">אשר הזמנה</button>
+    </div>
+</div>

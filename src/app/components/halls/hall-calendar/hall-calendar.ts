@@ -19,7 +19,7 @@ export class HallCalendar {
   private eventService = inject(EventService);
   private cdr = inject(ChangeDetectorRef); 
   private dialog = inject(MatDialog);
-
+  minDate: Date = new Date();
 
   ngOnChanges(changes: SimpleChanges) {
   if (changes['hallId'] && this.hallId) {
@@ -50,11 +50,22 @@ loadTakenDates() {
 
  private getDateString(date: Date): string {
   const d = new Date(date);
-  return d.toISOString().split('T')[0]; // מחזיר "2026-06-11"
+  return d.toISOString().split('T')[0]; 
 }
 
 onDateSelected(date: Date | null) {
   if (!date) return;
+
+  
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const selectedCheck = new Date(date);
+  selectedCheck.setHours(0, 0, 0, 0);
+
+  if (selectedCheck < today) {
+    alert("לא ניתן לבחור תאריך עבר!");
+    return;
+  }
 
   const dateStr = this.getDateString(date);
   const isTaken = this.takenDates.some(d => this.getDateString(new Date(d)) === dateStr);
@@ -71,8 +82,8 @@ onDateSelected(date: Date | null) {
   dialogRef.afterClosed().subscribe(result => {
     console.log("הדיאלוג נסגר, תוצאה:", result);
     if (result === true) { 
-      this.loadTakenDates(); // טעינה מחדש של הנתונים מהשרת
-      this.calendar.updateTodaysDate(); // רענון ויזואלי
+      this.loadTakenDates(); 
+      this.calendar.updateTodaysDate(); 
     }
   });
 }

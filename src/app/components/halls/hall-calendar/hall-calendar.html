@@ -2,6 +2,7 @@
   <h2>יומן הזמנות</h2>
   <mat-calendar 
   [dateClass]="dateClass" 
-  (selectedChange)="onDateSelected($event)">
+  (selectedChange)="onDateSelected($event)"
+  [minDate]="minDate">
 </mat-calendar>
 </div>
