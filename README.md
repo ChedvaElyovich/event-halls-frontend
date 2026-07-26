@@ -55,7 +55,7 @@ ng test
 
 ## צילומי מסך
 
-![רשימת אולמות](screenshots/home.png)
+![רשימת אולמות](screenshots/halls-list.png)
 ![עמוד פרטי אולם](screenshots/hall-details.png)
 ![יומן הזמנות](screenshots/calendar.png)
 ![פאנל ניהול – הוספת אולם](screenshots/add-hall.png)
